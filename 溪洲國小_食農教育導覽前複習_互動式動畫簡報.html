@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>溪洲國小｜永續循環食農教育・導覽前複習互動簡報（15分鐘版）</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap');
+
+  :root {
+    --forest: #235A36;
+    --sprout: #76B041;
+    --light-green: #E8F3E0;
+    --earth: #7C4D2B;
+    --soft-earth: #F6EFE6;
+    --sky: #2F7FB8;
+    --soft-sky: #E7F3FA;
+    --amber: #D9822B;
+    --soft-amber: #FFF3E0;
+    --cream: #FAF7F0;
+    --charcoal: #2B332E;
+    --muted: #5C6B61;
+    --white: #FFFFFF;
+    --shadow-sm: 0 4px 12px rgba(35, 90, 54, 0.08);
+    --shadow-md: 0 10px 28px rgba(35, 90, 54, 0.14);
+    --shadow-lg: 0 18px 42px rgba(35, 90, 54, 0.18);
+    --font-sans: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+    --font-serif: 'Noto Serif TC', 'PMingLiU', serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: linear-gradient(135deg, #E6F0DF 0%, #FAF7F0 50%, #E7F2F8 100%);
+    color: var(--charcoal);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+  }
+
+  /* ================= TOP HUD BAR ================= */
+  .hud-bar {
+    height: 58px;
+    padding: 0 22px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid rgba(118, 176, 65, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    flex-shrink: 0;
+  }
+
+  .hud-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hud-logo {
+    height: 36px;
+    width: auto;
+  }
+
+  .hud-title-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hud-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--forest);
+    letter-spacing: 0.5px;
+  }
+
+  .hud-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .hud-center {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    max-width: 360px;
+    margin: 0 20px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 10px;
+    background: #E2ECE0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 12.5%;
+    background: linear-gradient(90deg, var(--sprout), var(--forest));
+    border-radius: 99px;
+    transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .slide-counter {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--forest);
+    min-width: 52px;
+    text-align: right;
+  }
+
+  .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .timer-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--soft-amber);
+    border: 1.5px solid rgba(217, 130, 43, 0.4);
+    color: #9A5511;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .timer-pill:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .timer-pill.running {
+    background: #E8F5E9;
+    border-color: var(--sprout);
+    color: var(--forest);
+  }
+
+  .hud-btn {
+    border: 1.5px solid rgba(35, 90, 54, 0.22);
+    background: var(--white);
+    color: var(--forest);
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .hud-btn:hover {
+    background: var(--light-green);
+  }
+
+  .hud-btn.active {
+    background: var(--forest);
+    color: var(--white);
+    border-color: var(--forest);
+  }
+
+  /* ================= STAGE & SLIDES ================= */
+  .stage-wrap {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 64px 12px 64px;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 14px 64px 14px 64px;
+    background: var(--cream);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    border: 2px solid rgba(118, 176, 65, 0.25);
+    padding: 26px 34px 20px 34px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(40px) scale(0.98);
+    transition: opacity 0.42s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0) scale(1);
+    z-index: 2;
+  }
+
+  .slide.prev {
+    opacity: 0;
+    transform: translateX(-40px) scale(0.98);
+  }
+
+  /* Staggered entry animation for children when slide becomes active */
+  .slide.active .anim-up {
+    animation: fadeUpIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .slide.active .d1 { animation-delay: 0.08s; }
+  .slide.active .d2 { animation-delay: 0.16s; }
+  .slide.active .d3 { animation-delay: 0.24s; }
+  .slide.active .d4 { animation-delay: 0.32s; }
+
+  @keyframes fadeUpIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(1.5deg); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(118, 176, 65, 0.4); }
+    50% { box-shadow: 0 0 0 12px rgba(118, 176, 65, 0); }
+  }
+
+  @keyframes coinSpin {
+    0%, 100% { transform: rotateY(0deg) scale(1); }
+    50% { transform: rotateY(18deg) scale(1.04); }
+  }
+
+  /* Slide Header */
+  .slide-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+  }
+
+  .badge-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--white);
+    background: var(--forest);
+    letter-spacing: 0.5px;
+  }
+  .badge-tag.earth { background: var(--earth); }
+  .badge-tag.sky { background: var(--sky); }
+  .badge-tag.amber { background: var(--amber); }
+
+  .time-chip {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--muted);
+    background: var(--white);
+    padding: 4px 12px;
+    border-radius: 99px;
+    border: 1.5px solid rgba(0,0,0,0.08);
+  }
+
+  .slide-title {
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 2.3vw, 30px);
+    font-weight: 900;
+    color: var(--forest);
+    margin-bottom: 4px;
+    line-height: 1.25;
+  }
+  .slide-title.earth { color: var(--earth); }
+  .slide-title.sky { color: var(--sky); }
+
+  .slide-lead {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  /* ================= SPEAKER NOTE DRAWER ================= */
+  .speaker-note {
+    display: none;
+    margin-top: auto;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, #FFF8E7, #FFFDF7);
+    border-left: 5px solid var(--amber);
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #5D3A1A;
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+  }
+  body.show-notes .speaker-note {
+    display: block;
+    animation: fadeUpIn 0.3s ease;
+  }
+  .speaker-note strong {
+    color: #9A4D00;
+  }
+
+  /* ================= NAV ARROWS & DOTS ================= */
+  .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--forest);
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .nav-arrow:hover:not(:disabled) {
+    background: var(--forest);
+    color: var(--white);
+    transform: translateY(-50%) scale(1.08);
+  }
+  .nav-arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .nav-prev { left: 12px; }
+  .nav-next { right: 12px; }
+
+  .bottom-dots {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .dot-btn {
+    width: 11px;
+    height: 11px;
+    border-radius: 99px;
+    border: none;
+    background: rgba(35, 90, 54, 0.22);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .dot-btn.active {
+    width: 32px;
+    background: var(--forest);
+  }
+
+  /* ================= SLIDE 1: COVER ================= */
+  .slide-cover {
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .cover-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 65%;
+    opacity: 0.28;
+    z-index: 0;
+  }
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    padding: 32px 42px;
+    align-items: center;
+  }
+  .cover-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    padding: 7px 16px;
+    border-radius: 99px;
+    border: 2px solid rgba(118, 176, 65, 0.45);
+    font-weight: 800;
+    color: var(--forest);
+    font-size: 14px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .cover-h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(30px, 3.6vw, 44px);
+    font-weight: 900;
+    color: var(--forest);
+    line-height: 1.25;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 0 rgba(255,255,255,0.9);
+  }
+  .cover-slogan-box {
+    display: inline-block;
+    background: var(--forest);
+    color: var(--white);
+    padding: 8px 20px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .cover-checklist {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 16px;
+    padding: 16px 20px;
+    border: 1.5px solid rgba(118, 176, 65, 0.35);
+    margin-bottom: 20px;
+  }
+  .cover-checklist h3 {
+    font-size: 15px;
+    color: var(--earth);
+    margin-bottom: 8px;
+  }
+  .cover-checklist ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+  .start-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--sprout), var(--forest));
+    color: var(--white);
+    border: none;
+    padding: 14px 28px;
+    border-radius: 99px;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    box-shadow: var(--shadow-md);
+    animation: pulseGlow 2.2s infinite;
+    transition: transform 0.2s;
+  }
+  .start-cta:hover {
+    transform: translateY(-2px) scale(1.03);
+  }
+  .cover-art-card {
+    background: var(--white);
+    padding: 12px;
+    border-radius: 22px;
+    box-shadow: var(--shadow-lg);
+    border: 3px solid var(--white);
+    animation: floatSlow 4.5s ease-in-out infinite;
+  }
+  .cover-art-card img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+  }
+  .cover-art-cap {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--forest);
+    margin-top: 8px;
+  }
+
+  /* ================= SLIDE 2: OVERVIEW 3 STEPS ================= */
+  .steps-3-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    flex: 1;
+    align-items: stretch;
+    margin-bottom: 12px;
+  }
+  .step-big-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 18px;
+    border: 2px solid rgba(118, 176, 65, 0.28);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+  }
+  .step-big-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+  }
+  .step-big-card.earth { border-color: rgba(124, 77, 43, 0.3); }
+  .step-big-card.sky { border-color: rgba(47, 127, 184, 0.3); }
+
+  .step-num-circle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .step-big-card.earth .step-num-circle { background: var(--earth); }
+  .step-big-card.sky .step-num-circle { background: var(--sky); }
+
+  .step-big-card h3 {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    color: var(--forest);
+    margin-bottom: 6px;
+  }
+  .step-big-card.earth h3 { color: var(--earth); }
+  .step-big-card.sky h3 { color: var(--sky); }
+
+  .step-big-card p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--charcoal);
+    margin-bottom: 12px;
+  }
+  .step-thumb {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .mantra-box {
+    margin-top: auto;
+    background: var(--light-green);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--forest);
+    border-left: 4px solid var(--sprout);
+    display: none;
+  }
+  .step-big-card.earth .mantra-box { background: var(--soft-earth); color: var(--earth); border-color: var(--earth); }
+  .step-big-card.sky .mantra-box { background: var(--soft-sky); color: var(--sky); border-color: var(--sky); }
+  .step-big-card.revealed .mantra-box {
+    display: block;
+    animation: fadeUpIn 0.3s ease;
+  }
+  .click-hint {
+    margin-top: auto;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--amber);
+    text-align: center;
+    padding: 6px;
+    background: var(--soft-amber);
+    border-radius: 8px;
+  }
+  .step-big-card.revealed .click-hint { display: none; }
+
+  /* ================= SLIDE 3: STEP 1 GARDEN & HEROES ================= */
+  .two-col-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 20px;
+    flex: 1;
+    margin-bottom: 10px;
+  }
+  .panel-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 18px;
+    border: 1.5px solid rgba(118, 176, 65, 0.28);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .panel-card h3 {
+    font-size: 17px;
+    color: var(--forest);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .photo-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .photo-tile {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid #E4ECE0;
+    background: #F9FBF8;
+  }
+  .photo-tile img {
+    width: 100%;
+    height: 122px;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-tile span {
+    display: block;
+    padding: 5px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--forest);
+    text-align: center;
+  }
+
+  /* Flip Cards */
+  .flip-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    flex: 1;
+  }
+  .flip-card {
+    perspective: 900px;
+    cursor: pointer;
+    min-height: 100px;
+  }
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-front, .flip-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .flip-front {
+    background: linear-gradient(135deg, #F1F8EC, #E3F1D8);
+    border: 2px dashed var(--sprout);
+    color: var(--forest);
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .flip-front small {
+    font-size: 12px;
+    color: var(--amber);
+    margin-top: 4px;
+  }
+  .flip-back {
+    background: var(--forest);
+    color: var(--white);
+    transform: rotateY(180deg);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .flip-back .big-num {
+    font-size: 22px;
+    font-weight: 900;
+    color: #FFE082;
+  }
+
+  /* ================= SLIDE 4: SANDWICH COMPOST GAME ================= */
+  .sandwich-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    flex: 1;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .sandwich-builder {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 16px 18px;
+    border: 2px solid rgba(124, 77, 43, 0.3);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .layer-stack {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+    background: #F9F5EE;
+    padding: 12px;
+    border-radius: 14px;
+    border: 2px dashed rgba(124, 77, 43, 0.35);
+  }
+  .layer-slot {
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.7);
+    border: 1.5px dashed #CBBBA9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #9A8B7A;
+    transition: all 0.35s ease;
+  }
+  .layer-slot.filled {
+    border-style: solid;
+    color: var(--white);
+    animation: fadeUpIn 0.35s ease;
+  }
+  .layer-slot.filled.l1 { background: #8D6E63; border-color: #6D4C41; }
+  .layer-slot.filled.l2 { background: #689F38; border-color: #558B2F; }
+  .layer-slot.filled.l3 { background: #D4A359; border-color: #B07D32; }
+  .layer-slot.filled.l4 { background: #3E2723; border-color: #211310; }
+
+  .choice-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .mat-btn {
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(124, 77, 43, 0.35);
+    background: var(--soft-earth);
+    color: var(--earth);
+    font-weight: 800;
+    font-size: 13.5px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.2s;
+  }
+  .mat-btn:hover:not(:disabled) {
+    background: var(--earth);
+    color: var(--white);
+  }
+  .mat-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .game-feedback {
+    font-size: 13.5px;
+    font-weight: 800;
+    min-height: 22px;
+    color: var(--forest);
+  }
+
+  /* ================= SLIDE 5: BANANA GARDEN ================= */
+  .banana-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    flex: 1;
+    align-items: stretch;
+    margin-bottom: 10px;
+  }
+  .cycle-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cycle-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--white);
+    border-radius: 12px;
+    border: 2px solid #E5DFD5;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .cycle-item:hover, .cycle-item.lit {
+    border-color: var(--sprout);
+    background: #F2F9EC;
+    transform: translateX(4px);
+    box-shadow: var(--shadow-sm);
+  }
+  .cycle-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--earth);
+    color: var(--white);
+    font-weight: 900;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cycle-item.lit .cycle-num {
+    background: var(--forest);
+  }
+
+  /* ================= SLIDE 6: AI 4 STEPS ================= */
+  .ai-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 20px;
+    flex: 1;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .guide-frame {
+    background: var(--white);
+    padding: 10px;
+    border-radius: 16px;
+    border: 2px solid rgba(47, 127, 184, 0.3);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+  }
+  .guide-frame img {
+    width: 100%;
+    max-height: 295px;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+  .ai-step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .ai-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 10px 14px;
+    border-left: 5px solid var(--sky);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: all 0.22s;
+  }
+  .ai-card.green { border-left-color: var(--forest); }
+  .ai-card:hover, .ai-card.selected {
+    transform: translateX(4px);
+    background: var(--soft-sky);
+  }
+  .ai-card.green:hover, .ai-card.green.selected {
+    background: var(--light-green);
+  }
+  .ai-card h4 {
+    font-size: 14.5px;
+    color: var(--sky);
+    margin-bottom: 3px;
+  }
+  .ai-card.green h4 { color: var(--forest); }
+  .ai-card p {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--charcoal);
+  }
+
+  /* ================= SLIDE 7: SUSTAINABILITY COIN SIMULATOR ================= */
+  .coin-layout {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 20px;
+    flex: 1;
+    align-items: stretch;
+    margin-bottom: 10px;
+  }
+  .coin-sim-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 16px 18px;
+    border: 2px solid rgba(217, 130, 43, 0.35);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .coin-hero-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--soft-amber);
+    padding: 10px 14px;
+    border-radius: 14px;
+  }
+  .coin-hero-row img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    animation: coinSpin 3.5s ease-in-out infinite;
+  }
+  .score-display {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--amber);
+  }
+  .action-toggles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .action-btn {
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1.5px solid #E5D6C3;
+    background: #FFFDF9;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--charcoal);
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-sans);
+    transition: all 0.2s;
+  }
+  .action-btn:hover {
+    border-color: var(--amber);
+    background: var(--soft-amber);
+  }
+  .action-btn strong {
+    display: block;
+    color: var(--amber);
+    font-size: 13.5px;
+  }
+  .medal-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: auto;
+  }
+  .medal-box {
+    text-align: center;
+    padding: 8px;
+    border-radius: 10px;
+    background: #F4F1EA;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--muted);
+    border: 1.5px solid transparent;
+    transition: all 0.3s;
+  }
+  .medal-box.unlocked {
+    background: #FFF8DC;
+    border-color: #E6A100;
+    color: #8C5800;
+    transform: scale(1.03);
+  }
+
+  /* ================= SLIDE 8: QUIZ CHALLENGE ================= */
+  .quiz-wrap {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 22px 26px;
+    border: 2px solid rgba(118, 176, 65, 0.35);
+    box-shadow: var(--shadow-md);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .quiz-q-num {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: var(--sky);
+    margin-bottom: 6px;
+  }
+  .quiz-q-text {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--forest);
+    margin-bottom: 16px;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .quiz-opt {
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 2px solid #DCE7D8;
+    background: #FAFDF8;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--charcoal);
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-sans);
+    transition: all 0.2s;
+  }
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--sprout);
+    background: var(--light-green);
+  }
+  .quiz-opt.correct {
+    background: #D7F2D0;
+    border-color: var(--forest);
+    color: var(--forest);
+  }
+  .quiz-opt.wrong {
+    background: #FDE2E1;
+    border-color: #D32F2F;
+    color: #B71C1C;
+  }
+  .quiz-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1.5px dashed #E0E8DC;
+  }
+  .quiz-feedback {
+    font-size: 14.5px;
+    font-weight: 800;
+  }
+  .cert-banner {
+    display: none;
+    text-align: center;
+    padding: 18px;
+    background: linear-gradient(135deg, #E8F5E9, #FFF8E1);
+    border-radius: 16px;
+    border: 2.5px solid var(--sprout);
+  }
+  .cert-banner.show {
+    display: block;
+    animation: fadeUpIn 0.5s ease;
+  }
+</style>
+</head>
+<body class="show-notes">
+
+<!-- TOP HUD -->
+<header class="hud-bar">
+  <div class="hud-left">
+    <img src="溪洲國小_LOGO.png" alt="溪洲國小校徽" class="hud-logo">
+    <div class="hud-title-group">
+      <div class="hud-title">溪洲國小｜永續循環食農教育・導覽前複習</div>
+      <div class="hud-sub">國小中高年級適讀・15 分鐘互動動畫簡報</div>
+    </div>
+  </div>
+
+  <div class="hud-center">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="slide-counter" id="slideCounter">1 / 8</div>
+  </div>
+
+  <div class="hud-right">
+    <div class="timer-pill" id="timerPill" onclick="toggleTimer()" title="點擊開始/暫停 15 分鐘計時">
+      <span>⏱️</span>
+      <span id="timerText">15:00</span>
+    </div>
+    <button class="hud-btn active" id="notesToggleBtn" onclick="toggleNotes()">🎙️ 導覽口訣</button>
+    <button class="hud-btn" onclick="toggleFullscreen()">⛶ 全螢幕</button>
+  </div>
+</header>
+
+<!-- STAGE -->
+<main class="stage-wrap">
+  <button class="nav-arrow nav-prev" id="prevBtn" onclick="changeSlide(-1)" aria-label="上一頁">◀</button>
+  <button class="nav-arrow nav-next" id="nextBtn" onclick="changeSlide(1)" aria-label="下一頁">▶</button>
+
+  <!-- ==================== SLIDE 1: COVER ==================== -->
+  <section class="slide slide-cover active" data-index="0">
+    <img src="cover_illustration.jpg" alt="封面插畫" class="cover-bg-img">
+    <div class="cover-content">
+      <div class="anim-up d1">
+        <div class="cover-pill">🌱 導覽前 15 分鐘特訓班・環境永續大使預備！</div>
+        <h1 class="cover-h1">準備好成為<br>溪洲永續導覽小達人了嗎？</h1>
+        <div class="cover-slogan-box">從土地到餐桌，讓永續走入生活</div>
+        <div class="cover-checklist">
+          <h3>🎯 今天 15 分鐘我們要複習 4 大重點：</h3>
+          <ul>
+            <li>✅ 校園綠色循環 3 大步驟</li>
+            <li>✅ 三明治堆肥＆香蕉園魔法</li>
+            <li>✅ AI 智慧惜食減量 4 步驟</li>
+            <li>✅ 永續幣＆導覽搶答大挑戰</li>
+          </ul>
+        </div>
+        <button class="start-cta" onclick="startMission()">
+          🚀 啟動 15 分鐘計時・開始複習！
+        </button>
+      </div>
+      <div class="anim-up d2">
+        <div class="cover-art-card">
+          <img src="cover_illustration.jpg" alt="溪洲國小食農教室與菜園插畫">
+          <div class="cover-art-cap">▲ 溪洲國小「綠活菜園 × 食農教室 × 堆肥循環」實踐地圖</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: 3 STEPS OVERVIEW ==================== -->
+  <section class="slide" data-index="1">
+    <div class="slide-head anim-up d1">
+      <span class="badge-tag">🗺️ 導覽總地圖｜2 分鐘</span>
+      <span class="time-chip">建議時間：第 1~3 分鐘</span>
+    </div>
+    <h2 class="slide-title anim-up d1">導覽不用死背！記住「永續循環 3 大關卡」</h2>
+    <p class="slide-lead anim-up d1">點點看下面三張關卡卡片，揭曉每一位永續大使的<strong>「10 秒導覽金句」</strong>！</p>
+
+    <div class="steps-3-grid anim-up d2">
+      <div class="step-big-card" onclick="this.classList.toggle('revealed')">
+        <div class="step-num-circle">01</div>
+        <h3>STEP 01｜源頭耕耘</h3>
+        <img src="綠活菜園照片.JPG" alt="綠活菜園" class="step-thumb">
+        <p>從「綠活網室菜園」自己種菜開始，加上營養師與 Rethink 惜食課，讓大家更珍惜盤中食物。</p>
+        <div class="click-hint">👆 點我看導覽金句</div>
+        <div class="mantra-box">🎙️ 「親手種過菜，就知道農夫很辛苦，所以我們在教室會把午餐吃光光！」</div>
+      </div>
+
+      <div class="step-big-card earth" onclick="this.classList.toggle('revealed')">
+        <div class="step-num-circle">02</div>
+        <h3>STEP 02｜循環再生</h3>
+        <img src="堆肥示範區1.JPG" alt="堆肥示範區" class="step-thumb">
+        <p>沒吃完的果皮菜葉與校園落葉不當垃圾，用「三明治堆疊法」和「香蕉園示範區」變身黑金肥料！</p>
+        <div class="click-hint">👆 點我看導覽金句</div>
+        <div class="mantra-box">🎙️ 「廚餘和落葉不是垃圾喔！在溪洲國小，它們會變成滋養植物的黑金魔法土！」</div>
+      </div>
+
+      <div class="step-big-card sky" onclick="this.classList.toggle('revealed')">
+        <div class="step-num-circle">03</div>
+        <h3>STEP 03｜智慧擴散</h3>
+        <img src="image25.jpeg" alt="永續大使導覽" class="step-thumb">
+        <p>用「Gemini AI 惜食追蹤系統」和「i-Point 永續幣」激勵全校，並由永續大使帶遊戲分享給他校！</p>
+        <div class="click-hint">👆 點我看導覽金句</div>
+        <div class="mantra-box">🎙️ 「我們還有 AI 幫忙找剩食原因，還能邊玩黑金魔法術遊戲邊學環保！」</div>
+      </div>
+    </div>
+
+    <div class="speaker-note">
+      <strong>🎙️ 老師／隊長引導提示：</strong>請學生先試著用手指比出「1 → 2 → 3 → 回到 1」的圓圈手勢，建立「循環」概念後，再點開三張卡片齊聲唸出導覽金句。
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: STEP 01 GARDEN & DATA ==================== -->
+  <section class="slide" data-index="2">
+    <div class="slide-head anim-up d1">
+      <span class="badge-tag">🌱 STEP 01｜源頭耕耘與惜食覺知</span>
+      <span class="time-chip">建議時間：第 3~5 分鐘</span>
+    </div>
+    <h2 class="slide-title anim-up d1">小小農夫 × 惜食小英雄：我們做到了什麼？</h2>
+    <p class="slide-lead anim-up d1">右側有 3 張「導覽必考記憶卡」，先猜猜看答案，再點擊翻牌確認！</p>
+
+    <div class="two-col-layout anim-up d2">
+      <div class="panel-card">
+        <h3>🌿 校園現場實景照片</h3>
+        <div class="photo-row-2">
+          <div class="photo-tile">
+            <img src="綠活菜園照片.JPG" alt="綠活網室菜園">
+            <span>綠活網室菜園｜翻土播種採收</span>
+          </div>
+          <div class="photo-tile">
+            <img src="食農教室照片.JPG" alt="食農教室彩繪牆">
+            <span>食農教室｜主題彩繪地景</span>
+          </div>
+          <div class="photo-tile">
+            <img src="image15.jpeg" alt="營養師入班教學">
+            <span>營養師入班｜手作健康餅乾</span>
+          </div>
+          <div class="photo-tile">
+            <img src="image18.jpeg" alt="Rethink惜食課">
+            <span>Rethink 團隊｜食物生命週期</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3>🃏 導覽必考記憶卡（點擊翻牌）</h3>
+        <div class="flip-grid">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                ❓ 為什麼我們要自己種「綠活網室菜園」？
+                <small>👆 點擊翻看導覽重點</small>
+              </div>
+              <div class="flip-back">
+                從翻土、播種、澆水到採收帶回家，親自體會農夫的辛勞，就會發自內心<strong>珍惜盤中每一粒米與蔬菜</strong>！
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                ❓ 誰來班上教我們認識健康飲食與食物生命週期？
+                <small>👆 點擊翻看導覽重點</small>
+              </div>
+              <div class="flip-back">
+                <strong>營養師</strong>（健康飲食＆手作餅乾）＋ <strong>Rethink 團隊</strong>（生活惜食行動課），一起思考怎麼減少剩食！
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                ❓ 「惜食小英雄」比賽，週進步獎廚餘最多減少幾 %？
+                <small>👆 點擊翻看超強數據</small>
+              </div>
+              <div class="flip-back">
+                <div class="big-num">61% ～ 84.3%！</div>
+                <div>單週廚餘減幅超高，這就是我們全校一起努力的超強實績！</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="speaker-note">
+      <strong>🎙️ 導覽說話口訣：</strong>來賓最喜歡聽「真實故事＋具體數字」！介紹菜園時可以分享自己照顧蔬菜的經驗，最後霸氣說出「我們班週進步獎曾減少高達 61%～84.3% 的廚餘喔！」
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: STEP 02 SANDWICH COMPOST ==================== -->
+  <section class="slide" data-index="3">
+    <div class="slide-head anim-up d1">
+      <span class="badge-tag earth">♻️ STEP 02（上）｜黑金堆肥魔法</span>
+      <span class="time-chip">建議時間：第 5~7.5 分鐘</span>
+    </div>
+    <h2 class="slide-title earth anim-up d1">動手疊一疊！為什麼廚餘堆肥不會臭？</h2>
+    <p class="slide-lead anim-up d1">秘密就在<strong>「三明治堆疊法」</strong>！請依序由下而上點選正確材料，疊出香噴噴的黑金有機堆肥！</p>
+
+    <div class="sandwich-layout anim-up d2">
+      <div class="panel-card" style="border-color: rgba(124, 77, 43, 0.3);">
+        <h3 style="color: var(--earth);">🥪 三明治堆疊剖面圖與現場實景</h3>
+        <img src="compost_illustration.jpg" alt="三明治堆肥插畫" style="width:100%; height:195px; object-fit:contain; background:#FAF7F0; border-radius:12px;">
+        <div class="photo-row-2">
+          <div class="photo-tile">
+            <img src="堆肥示範區1.JPG" alt="生廚餘堆肥區" style="height:82px;">
+            <span>生廚餘堆肥示範區</span>
+          </div>
+          <div class="photo-tile">
+            <img src="堆肥示範區2.JPG" alt="熟廚餘堆肥區" style="height:82px;">
+            <span>熟廚餘堆肥示範區</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sandwich-builder">
+        <h3 style="color: var(--earth); font-size:17px;">🎮 互動小遊戲：從①底層開始堆疊！</h3>
+        <div class="layer-stack">
+          <div class="layer-slot" id="slot1"><span>① 最底層（透氣排水）</span><span>等待放入...</span></div>
+          <div class="layer-slot" id="slot2"><span>② 中間層（主角養分）</span><span>等待放入...</span></div>
+          <div class="layer-slot" id="slot3"><span>③ 上層蓋被子（防臭調濕）</span><span>等待放入...</span></div>
+          <div class="layer-slot" id="slot4"><span>④ 熟成魔法（最後成果）</span><span>等待變身...</span></div>
+        </div>
+
+        <div class="choice-btns">
+          <button class="mat-btn" id="matBtn2" onclick="pickLayer(2)">🥬 生熟廚餘與果皮</button>
+          <button class="mat-btn" id="matBtn4" onclick="pickLayer(4)">✨ 黑金有機堆肥土</button>
+          <button class="mat-btn" id="matBtn1" onclick="pickLayer(1)">🍂 乾落葉與細枝</button>
+          <button class="mat-btn" id="matBtn3" onclick="pickLayer(3)">🪵 木屑（調節水氣）</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="game-feedback" id="sandwichMsg">👉 先點選最適合墊在「① 最底層」的材料吧！</div>
+          <button class="hud-btn" onclick="resetSandwich()">↻ 重玩</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="speaker-note">
+      <strong>🎙️ 導覽說話口訣：</strong>來賓一定會問「堆肥會不會臭、會不會長蟲？」這時就要回答：「不會喔！因為我們用三明治堆疊法，底層鋪乾落葉、中間放廚餘果皮、上層再蓋木屑調節水分與碳氮比，就能變成鬆軟無臭的黑金土！」
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: STEP 02 BANANA GARDEN ==================== -->
+  <section class="slide" data-index="4">
+    <div class="slide-head anim-up d1">
+      <span class="badge-tag earth">🍌 STEP 02（下）｜落葉不外運示範區</span>
+      <span class="time-chip">建議時間：第 7.5~9 分鐘</span>
+    </div>
+    <h2 class="slide-title earth anim-up d1">校園落葉大變身：香蕉園落葉循環示範區</h2>
+    <p class="slide-lead anim-up d1">點擊右邊 1 → 5 的步驟，看看校園落葉怎麼不出校門，就變成滋養香蕉的超級養分！</p>
+
+    <div class="banana-grid anim-up d2">
+      <div class="panel-card" style="border-color: rgba(124, 77, 43, 0.3);">
+        <h3 style="color: var(--earth);">📸 香蕉園現場實景 & 循環圖解</h3>
+        <img src="香蕉園.png" alt="香蕉園落葉循環實景" style="width:100%; height:175px; object-fit:cover; border-radius:12px;">
+        <img src="image35.png" alt="香蕉園5步驟圖解" style="width:100%; height:130px; object-fit:contain; background:#FAF7F0; border-radius:12px;">
+      </div>
+
+      <div class="panel-card" style="border-color: rgba(124, 77, 43, 0.3); justify-content:center;">
+        <h3 style="color: var(--earth);">🔄 點亮「落葉變香蕉」5 步驟</h3>
+        <div class="cycle-steps">
+          <div class="cycle-item lit" onclick="litCycle(this)">
+            <div class="cycle-num">1</div>
+            <div><strong>收集落葉、草屑與細枝</strong><br><small style="color:var(--muted);">落葉不裝袋外運、不焚燒，就地集中！</small></div>
+          </div>
+          <div class="cycle-item" onclick="litCycle(this)">
+            <div class="cycle-num">2</div>
+            <div><strong>就地堆肥分解</strong><br><small style="color:var(--muted);">鋪在香蕉樹周圍，讓微生物慢慢分解。</small></div>
+          </div>
+          <div class="cycle-item" onclick="litCycle(this)">
+            <div class="cycle-num">3</div>
+            <div><strong>轉化為「氮、磷、鉀」養分</strong><br><small style="color:var(--muted);">變成天然有機肥，還幫土壤保濕！</small></div>
+          </div>
+          <div class="cycle-item" onclick="litCycle(this)">
+            <div class="cycle-num">4</div>
+            <div><strong>滋養香蕉健康成長</strong><br><small style="color:var(--muted);">長出翠綠葉片與香甜香蕉，免買化學肥料。</small></div>
+          </div>
+          <div class="cycle-item" onclick="litCycle(this)">
+            <div class="cycle-num">5</div>
+            <div><strong>零廢棄校園永續循環</strong><br><small style="color:var(--muted);">真正的「落葉不外運，在校園完成循環」！</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="speaker-note">
+      <strong>🎙️ 導覽說話口訣：</strong>帶著來賓走到香蕉園時，可以指著樹下的厚厚落葉說：「以前落葉要清運很麻煩，現在我們鋪在香蕉樹下，分解後會變成氮、磷、鉀養分，讓學校變成零廢棄校園！」
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: AI 4 STEPS ==================== -->
+  <section class="slide" data-index="5">
+    <div class="slide-head anim-up d1">
+      <span class="badge-tag sky">🤖 STEP 03（上）｜AI 智慧惜食減量系統</span>
+      <span class="time-chip">建議時間：第 9~11 分鐘</span>
+    </div>
+    <h2 class="slide-title sky anim-up d1">我們的 AI 神隊友：智慧惜食減量 4 步驟</h2>
+    <p class="slide-lead anim-up d1">點選右邊 4 個步驟，了解每天午餐後「廚餘長」與「Gemini AI」是怎麼合作的！</p>
+
+    <div class="ai-layout anim-up d2">
+      <div class="guide-frame">
+        <img src="智慧惜食減量指南(調整版).png" alt="智慧惜食減量指南">
+        <div style="font-size:12.5px; font-weight:700; color:var(--sky); margin-top:6px;">▲ 班級宣導與系統推動指南圖卡</div>
+      </div>
+
+      <div class="ai-step-list">
+        <div class="ai-card green selected" onclick="selectAiCard(this)">
+          <h4>01｜人均廚餘量警示門檻</h4>
+          <p>擺脫只看廚餘總重量，改採「<strong>班級人均廚餘量</strong>」計算（平均每個人剩多少公克），超標就觸發異常警示！</p>
+        </div>
+        <div class="ai-card" onclick="selectAiCard(this)">
+          <h4>02｜廚餘長協助秤重登錄</h4>
+          <p>各班廚餘長輪值協助班級秤重登錄廚餘重量，登錄後<strong>即上傳雲端，立即知道各班人均廚餘量</strong>。</p>
+        </div>
+        <div class="ai-card" onclick="selectAiCard(this)">
+          <h4>03｜導入 Gemini AI 追蹤診斷</h4>
+          <p>上傳午餐菜單，當人均廚餘量異常超標時，透過 <strong>Gemini AI 深度診斷</strong>菜色與剩食關聯，提供午餐廚房改善參考！</p>
+        </div>
+        <div class="ai-card green" onclick="selectAiCard(this)">
+          <h4>04｜自動產出榮譽榜與海報</h4>
+          <p>自動結算<strong>週冠軍、週進步獎及每月榮譽榜</strong>，各班人均廚餘量即時公布，激勵班級自我挑戰！</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="speaker-note">
+      <strong>🎙️ 導覽常見提問 Q&amp;A：</strong>如果來賓問「為什麼要算『人均』而不直接看整桶重量？」記得回答：「因為高年級人數和低年級不一樣，算平均每個人幾公克才公平喔！」
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: COINS & GAMES ==================== -->
+  <section class="slide" data-index="6">
+    <div class="slide-head anim-up d1">
+      <span class="badge-tag amber">🪙 STEP 03（下）｜環境永續幣 & 互動遊戲</span>
+      <span class="time-chip">建議時間：第 11~13 分鐘</span>
+    </div>
+    <h2 class="slide-title anim-up d1">做環保集「i-Point 永續幣」，還能逛跳蚤市場！</h2>
+    <p class="slide-lead anim-up d1">點點看右邊「每日好行動」按鈕，試算看看你可以累積多少永續幣、解鎖哪一枚獎章！</p>
+
+    <div class="coin-layout anim-up d2">
+      <div class="panel-card" style="border-color: rgba(217, 130, 43, 0.35);">
+        <h3 style="color: var(--amber);">🎪 永續幣海報 & 跨校成果展攤位</h3>
+        <div style="display:grid; grid-template-columns: 0.9fr 1.1fr; gap:10px; align-items:center;">
+          <img src="環境永續幣集點獎勵活動資訊圖卡.jpg" alt="永續幣集點海報" style="width:100%; height:180px; object-fit:contain; background:#FFFDF8; border-radius:10px; border:1px solid #EEE;">
+          <div style="font-size:13.5px; line-height:1.55;">
+            <strong style="color:var(--forest);">🌟 跨校攤位「黑金魔法術」</strong><br>
+            我們也把成果做成超好玩的網頁遊戲，在跨校成果展教大家玩：
+            <ul style="margin:6px 0 0 18px; font-weight:700; color:var(--earth);">
+              <li>🏝️ 溪洲永續島</li>
+              <li>🧙 黑金魔法術（RPG版）</li>
+              <li>⚡ 黑金魔法術（雙人搶答版）</li>
+            </ul>
+          </div>
+        </div>
+        <div class="photo-tile">
+          <img src="image41.jpeg" alt="跨校成果展互動攤位" style="height:98px;">
+          <span>▲ 永續大使在跨校成果展帶領大家闖關體驗</span>
+        </div>
+      </div>
+
+      <div class="coin-sim-card">
+        <div class="coin-hero-row">
+          <img src="永續幣.png" alt="永續幣">
+          <div>
+            <div style="font-size:13px; font-weight:700; color:var(--earth);">我的永續幣累積模擬器</div>
+            <div class="score-display"><span id="coinTotal">0</span> 點</div>
+          </div>
+          <button class="hud-btn" style="margin-left:auto;" onclick="resetCoins()">歸零</button>
+        </div>
+
+        <div class="action-toggles">
+          <button class="action-btn" onclick="addCoins(5)">
+            <strong>+5 點／次</strong>
+            擔任班級廚餘長過磅
+          </button>
+          <button class="action-btn" onclick="addCoins(10)">
+            <strong>+10 點／人</strong>
+            班級廚餘比前週減少
+          </button>
+          <button class="action-btn" onclick="addCoins(30)">
+            <strong>+30 點／人</strong>
+            勇奪年段廚餘減量週冠軍
+          </button>
+          <button class="action-btn" onclick="addCoins(20)">
+            <strong>+20 點／次</strong>
+            菜園志工／永續大使導覽
+          </button>
+        </div>
+
+        <div style="font-size:13px; font-weight:700; color:var(--forest); text-align:center;">
+          🎁 期末可於「環保跳蚤市場暨永續幣兌換活動」換豐富好禮！
+        </div>
+
+        <div class="medal-bar">
+          <div class="medal-box" id="mBronze">🥉 銅質獎章<br>200 點</div>
+          <div class="medal-box" id="mSilver">🥈 銀質獎章<br>350 點</div>
+          <div class="medal-box" id="mGold">🥇 金質獎章<br>500 點</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="speaker-note">
+      <strong>🎙️ 導覽說話口訣：</strong>別忘了邀請來賓看三折頁封底的 QRCode！「掃描封底就可以直接玩我們自製的《溪洲永續島》和《黑金魔法術》小遊戲喔！」
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: FINAL QUIZ ==================== -->
+  <section class="slide" data-index="7">
+    <div class="slide-head anim-up d1">
+      <span class="badge-tag">🏆 導覽前快問快答｜2 分鐘</span>
+      <span class="time-chip">建議時間：第 13~15 分鐘</span>
+    </div>
+    <h2 class="slide-title anim-up d1">永續大使檢定考：4 題全對就能出任務！</h2>
+    <p class="slide-lead anim-up d1">全班一起舉手搶答，看看大家是不是把三折頁重點都記進腦袋裡了！</p>
+
+    <div class="quiz-wrap anim-up d2" id="quizBox">
+      <div>
+        <div class="quiz-q-num" id="quizNum">第 1 題 / 共 4 題</div>
+        <div class="quiz-q-text" id="quizQuestion">載入中...</div>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+
+      <div class="cert-banner" id="certBanner">
+        <div style="font-size:32px; margin-bottom:4px;">🎉🌱🏆</div>
+        <h3 style="color:var(--forest); font-size:21px; margin-bottom:4px;">恭喜通過！正式成為「溪洲國小・環境永續導覽大使」</h3>
+        <p style="font-size:14.5px; color:var(--charcoal);">你的答對題數：<strong id="finalScoreText">4 / 4</strong>！現在就帶著微笑、看著來賓的眼睛，自信出發導覽吧！</p>
+        <button class="hud-btn" style="margin:10px auto 0 auto;" onclick="initQuiz()">↻ 再挑戰一次</button>
+      </div>
+
+      <div class="quiz-footer" id="quizFooter">
+        <div class="quiz-feedback" id="quizFeedback">👆 請點選一個你認為正確的答案！</div>
+        <button class="hud-btn active" id="quizNextBtn" style="display:none;" onclick="nextQuiz()">下一題 ▶</button>
+      </div>
+    </div>
+
+    <div class="speaker-note">
+      <strong>🎙️ 出發前叮嚀：</strong>① 說話音量放大、面帶微笑；② 忘記數字時可以自然指向三折頁或現場海報；③ 歡迎來賓掃描封底 QRCode 追蹤溪洲國小 FB 粉絲專頁！
+    </div>
+  </section>
+</main>
+
+<!-- BOTTOM DOTS -->
+<footer class="bottom-dots" id="dotsBar"></footer>
+
+<script>
+  const TOTAL_SLIDES = 8;
+  let currentSlide = 0;
+
+  // Build bottom dots
+  const dotsBar = document.getElementById('dotsBar');
+  for (let i = 0; i < TOTAL_SLIDES; i++) {
+    const b = document.createElement('button');
+    b.className = 'dot-btn' + (i === 0 ? ' active' : '');
+    b.ariaLabel = `跳至第 ${i + 1} 頁`;
+    b.onclick = () => goToSlide(i);
+    dotsBar.appendChild(b);
+  }
+
+  function goToSlide(idx) {
+    if (idx < 0 || idx >= TOTAL_SLIDES) return;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot-btn');
+
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'prev');
+      if (i === idx) s.classList.add('active');
+      else if (i < idx) s.classList.add('prev');
+    });
+
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    currentSlide = idx;
+
+    document.getElementById('slideCounter').textContent = `${idx + 1} / ${TOTAL_SLIDES}`;
+    document.getElementById('progressFill').style.width = `${((idx + 1) / TOTAL_SLIDES) * 100}%`;
+    document.getElementById('prevBtn').disabled = (idx === 0);
+    document.getElementById('nextBtn').disabled = (idx === TOTAL_SLIDES - 1);
+  }
+
+  function changeSlide(delta) {
+    goToSlide(currentSlide + delta);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') changeSlide(-1);
+  });
+
+  // 15-minute Countdown Timer
+  let remainingSeconds = 15 * 60;
+  let timerInterval = null;
+
+  function renderTimer() {
+    const m = Math.floor(remainingSeconds / 60);
+    const s = remainingSeconds % 60;
+    document.getElementById('timerText').textContent =
+      `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function toggleTimer() {
+    const pill = document.getElementById('timerPill');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      pill.classList.remove('running');
+    } else {
+      pill.classList.add('running');
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          renderTimer();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          pill.classList.remove('running');
+        }
+      }, 1000);
+    }
+  }
+
+  function startMission() {
+    if (!timerInterval) toggleTimer();
+    goToSlide(1);
+  }
+
+  function toggleNotes() {
+    document.body.classList.toggle('show-notes');
+    document.getElementById('notesToggleBtn').classList.toggle('active');
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  // Slide 4: Sandwich Compost Interactive Game
+  let nextLayerNeeded = 1;
+  const layerTexts = {
+    1: ['① 底層鋪墊完成', '🍂 乾落葉與細枝（透氣排水！）'],
+    2: ['② 中層投入完成', '🥬 生熟廚餘果皮（提供氮素養分）'],
+    3: ['③ 上層蓋好棉被', '🪵 木屑（調節水氣、完全不臭！）'],
+    4: ['④ 黑金變身成功！', '✨ 鬆軟無臭「黑金有機堆肥土」']
+  };
+
+  function pickLayer(num) {
+    const msg = document.getElementById('sandwichMsg');
+    if (num === nextLayerNeeded) {
+      const slot = document.getElementById(`slot${num}`);
+      slot.classList.add('filled', `l${num}`);
+      slot.innerHTML = `<span>${layerTexts[num][0]}</span><span>${layerTexts[num][1]}</span>`;
+      document.getElementById(`matBtn${num}`).disabled = true;
+      nextLayerNeeded++;
+      if (nextLayerNeeded <= 4) {
+        msg.style.color = 'var(--forest)';
+        msg.textContent = `✅ 答對了！接著請選擇第 ${nextLayerNeeded} 層要放入什麼？`;
+      } else {
+        msg.style.color = 'var(--earth)';
+        msg.textContent = '🎉 太棒了！你成功疊出鬆軟無臭的「黑金有機堆肥」囉！';
+      }
+    } else {
+      msg.style.color = '#C62828';
+      msg.textContent = `💡 再想一想喔！現在要鋪的是「第 ${nextLayerNeeded} 層」，提示：從透氣的底層開始！`;
+    }
+  }
+
+  function resetSandwich() {
+    nextLayerNeeded = 1;
+    const defaults = [
+      '<span>① 最底層（透氣排水）</span><span>等待放入...</span>',
+      '<span>② 中間層（主角養分）</span><span>等待放入...</span>',
+      '<span>③ 上層蓋被子（防臭調濕）</span><span>等待放入...</span>',
+      '<span>④ 熟成魔法（最後成果）</span><span>等待變身...</span>'
+    ];
+    for (let i = 1; i <= 4; i++) {
+      const slot = document.getElementById(`slot${i}`);
+      slot.className = 'layer-slot';
+      slot.innerHTML = defaults[i - 1];
+      document.getElementById(`matBtn${i}`).disabled = false;
+    }
+    const msg = document.getElementById('sandwichMsg');
+    msg.style.color = 'var(--forest)';
+    msg.textContent = '👉 先點選最適合墊在「① 最底層」的材料吧！';
+  }
+
+  // Slide 5: Banana Garden Cycle
+  function litCycle(el) {
+    document.querySelectorAll('.cycle-item').forEach(item => item.classList.remove('lit'));
+    el.classList.add('lit');
+  }
+
+  // Slide 6: AI Card highlight
+  function selectAiCard(el) {
+    document.querySelectorAll('.ai-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // Slide 7: Sustainability Coin Simulator
+  let coins = 0;
+  function addCoins(amount) {
+    coins += amount;
+    document.getElementById('coinTotal').textContent = coins;
+    document.getElementById('mBronze').classList.toggle('unlocked', coins >= 200);
+    document.getElementById('mSilver').classList.toggle('unlocked', coins >= 350);
+    document.getElementById('mGold').classList.toggle('unlocked', coins >= 500);
+  }
+  function resetCoins() {
+    coins = 0;
+    addCoins(0);
+  }
+
+  // Slide 8: Quiz Challenge
+  const quizData = [
+    {
+      q: '在「三明治堆疊法」中，最底層要鋪什麼材料來幫助透氣與排水？',
+      opts: ['A. 乾落葉與細枝', 'B. 塑膠袋與鋁箔包', 'C. 冰塊與冷水', 'D. 剛煮好的熱湯'],
+      ans: 0,
+      exp: '答對了！底層鋪「乾落葉與細枝」透氣排水，上層再蓋木屑調節水氣，就不會發臭！'
+    },
+    {
+      q: '溪洲國小推動「惜食小英雄」競賽，週進步獎班級單週廚餘減幅最高曾達多少？',
+      opts: ['A. 5% ~ 10%', 'B. 20% ~ 30%', 'C. 61% ~ 84.3%', 'D. 100% 每天零廚餘'],
+      ans: 2,
+      exp: '答對了！全校共同努力下，週進步獎單週減幅最高達 61% ～ 84.3%，是很棒的導覽亮點！'
+    },
+    {
+      q: '各班廚餘長秤重登錄上傳雲端後，如果人均廚餘量超標，系統會請誰來幫忙診斷菜單？',
+      opts: ['A. 數學老師', 'B. Gemini AI', 'C. 體育組長', 'D. 校車司機'],
+      ans: 1,
+      exp: '答對了！我們導入 Gemini AI 分析菜單與剩食關聯，提供午餐廚房改善菜單的參考！'
+    },
+    {
+      q: '學生累積「i-Point 環境永續幣」達多少點，可以獲頒最高等級的「金質永續獎章」？',
+      opts: ['A. 50 點', 'B. 200 點', 'C. 350 點', 'D. 500 點'],
+      ans: 3,
+      exp: '答對了！200 點是銅質、350 點是銀質、500 點就是最高榮譽的「金質永續獎章」喔！'
+    }
+  ];
+
+  let qIdx = 0;
+  let qScore = 0;
+  let qAnswered = false;
+
+  function initQuiz() {
+    qIdx = 0;
+    qScore = 0;
+    document.getElementById('certBanner').classList.remove('show');
+    document.getElementById('quizFooter').style.display = 'flex';
+    document.getElementById('quizNum').style.display = 'block';
+    document.getElementById('quizQuestion').style.display = 'block';
+    document.getElementById('quizOptions').style.display = 'grid';
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    qAnswered = false;
+    const item = quizData[qIdx];
+    document.getElementById('quizNum').textContent = `第 ${qIdx + 1} 題 / 共 ${quizData.length} 題（目前答對 ${qScore} 題）`;
+    document.getElementById('quizQuestion').textContent = item.q;
+    document.getElementById('quizFeedback').textContent = '👆 請點選一個你認為正確的答案！';
+    document.getElementById('quizFeedback').style.color = 'var(--charcoal)';
+    document.getElementById('quizNextBtn').style.display = 'none';
+
+    const optsEl = document.getElementById('quizOptions');
+    optsEl.innerHTML = '';
+    item.opts.forEach((optText, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.textContent = optText;
+      btn.onclick = () => checkAnswer(i, btn);
+      optsEl.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(chosenIdx, btn) {
+    if (qAnswered) return;
+    qAnswered = true;
+    const item = quizData[qIdx];
+    const allBtns = document.querySelectorAll('.quiz-opt');
+    allBtns.forEach(b => b.disabled = true);
+
+    const fb = document.getElementById('quizFeedback');
+    if (chosenIdx === item.ans) {
+      qScore++;
+      btn.classList.add('correct');
+      fb.style.color = 'var(--forest)';
+      fb.textContent = '✅ ' + item.exp;
+    } else {
+      btn.classList.add('wrong');
+      allBtns[item.ans].classList.add('correct');
+      fb.style.color = '#C62828';
+      fb.textContent = '💡 差一點點！' + item.exp;
+    }
+
+    const nextBtn = document.getElementById('quizNextBtn');
+    nextBtn.textContent = (qIdx < quizData.length - 1) ? '下一題 ▶' : '查看檢定結果 🏆';
+    nextBtn.style.display = 'inline-flex';
+  }
+
+  function nextQuiz() {
+    if (qIdx < quizData.length - 1) {
+      qIdx++;
+      renderQuiz();
+    } else {
+      document.getElementById('quizNum').style.display = 'none';
+      document.getElementById('quizQuestion').style.display = 'none';
+      document.getElementById('quizOptions').style.display = 'none';
+      document.getElementById('quizFooter').style.display = 'none';
+      document.getElementById('finalScoreText').textContent = `${qScore} / ${quizData.length}`;
+      document.getElementById('certBanner').classList.add('show');
+    }
+  }
+
+  // Initialize
+  goToSlide(0);
+  initQuiz();
+</script>
+</body>
+</html>

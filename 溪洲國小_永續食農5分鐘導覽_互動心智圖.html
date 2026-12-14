@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>溪洲國小｜5分鐘食農導覽・多媒體互動心智圖</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap');
+
+  :root {
+    --forest: #1E5631;
+    --sprout: #6BBF59;
+    --earth: #8B5A2B;
+    --sky: #257BB8;
+    --amber: #E08A1E;
+    --purple: #7B4B94;
+    --bg-dark: #0D2216;
+    --bg-panel: rgba(255, 253, 247, 0.96);
+    --text-main: #222B25;
+    --text-muted: #5A6B60;
+    --font-sans: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+    --font-serif: 'Noto Serif TC', 'PMingLiU', serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background: radial-gradient(circle at 28% 50%, #194228 0%, #0E2618 58%, #07150D 100%);
+    color: var(--text-main);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+  }
+
+  /* Ambient floating particles */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(145, 229, 120, 0.45), rgba(145, 229, 120, 0));
+    animation: floatParticle linear infinite;
+  }
+  @keyframes floatParticle {
+    0% { transform: translateY(105vh) scale(0.6); opacity: 0; }
+    15% { opacity: 0.7; }
+    85% { opacity: 0.5; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  /* ================= TOP HUD ================= */
+  .hud {
+    position: relative;
+    z-index: 20;
+    height: 58px;
+    padding: 0 18px;
+    background: rgba(11, 31, 19, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1.5px solid rgba(118, 176, 65, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .hud-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hud-brand img {
+    height: 36px;
+    width: auto;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+  }
+  .hud-brand-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #E8F8E2;
+    letter-spacing: 0.5px;
+  }
+  .hud-brand-sub {
+    font-size: 11px;
+    color: #A7D49B;
+  }
+
+  /* Sequence Breadcrumb Pills */
+  .seq-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.08);
+    padding: 5px 10px;
+    border-radius: 99px;
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .seq-pill {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 99px;
+    color: rgba(255,255,255,0.55);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .seq-pill.done {
+    color: #C7F2B8;
+    background: rgba(107, 191, 89, 0.22);
+  }
+  .seq-pill.current {
+    color: #0D2216;
+    background: #9BE564;
+    box-shadow: 0 0 12px rgba(155, 229, 100, 0.7);
+  }
+  .seq-arrow {
+    color: rgba(255,255,255,0.3);
+    font-size: 10px;
+  }
+
+  .hud-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(224, 138, 30, 0.22);
+    border: 1.5px solid rgba(255, 193, 94, 0.6);
+    color: #FFD580;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 13.5px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .timer-box.running {
+    background: rgba(107, 191, 89, 0.28);
+    border-color: #9BE564;
+    color: #D8FFBD;
+  }
+  .hud-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #F0FAF0;
+    padding: 6px 11px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.2s;
+  }
+  .hud-btn:hover {
+    background: rgba(155, 229, 100, 0.25);
+    border-color: #9BE564;
+  }
+
+  /* ================= MAIN WORKSPACE ================= */
+  .main-grid {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.45fr 0.95fr;
+    gap: 16px;
+    padding: 14px 18px 16px 18px;
+    overflow: hidden;
+  }
+
+  /* ================= LEFT: MIND MAP CANVAS ================= */
+  .mindmap-stage {
+    position: relative;
+    background: rgba(13, 36, 22, 0.65);
+    border: 1.5px solid rgba(135, 214, 108, 0.28);
+    border-radius: 22px;
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.35), 0 14px 36px rgba(0,0,0,0.35);
+    overflow: hidden;
+  }
+
+  /* Subtle dot grid */
+  .mindmap-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(155, 229, 100, 0.14) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  .svg-links {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .branch-path {
+    fill: none;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    opacity: 0;
+    transition: opacity 0.6s ease, stroke-dashoffset 0.8s ease;
+  }
+  .branch-path.visible {
+    opacity: 0.78;
+  }
+  .branch-path.active-glow {
+    opacity: 1;
+    stroke-width: 5;
+    filter: drop-shadow(0 0 8px currentColor);
+  }
+
+  .branch-pulse {
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-dasharray: 8 28;
+    opacity: 0;
+    animation: flowDash 1.6s linear infinite;
+  }
+  .branch-pulse.visible {
+    opacity: 0.75;
+  }
+  @keyframes flowDash {
+    to { stroke-dashoffset: -36; }
+  }
+
+  /* Mind Map Nodes (Positioned by % coordinates) */
+  .mm-node {
+    position: absolute;
+    transform: translate(-50%, -50%) scale(0.75);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 3;
+    cursor: pointer;
+  }
+  .mm-node.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .mm-node.active-node {
+    z-index: 8;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+
+  /* Center Hub Node */
+  .node-center {
+    width: 196px;
+    background: linear-gradient(145deg, #2D7A47, #194729);
+    border: 3px solid #A8EC7A;
+    border-radius: 22px;
+    padding: 12px 14px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 0 30px rgba(107, 191, 89, 0.45);
+  }
+  .node-center.active-node {
+    animation: centerPulse 2.2s infinite;
+  }
+  @keyframes centerPulse {
+    0%, 100% { box-shadow: 0 0 24px rgba(168, 236, 122, 0.55); }
+    50% { box-shadow: 0 0 42px rgba(168, 236, 122, 0.95); }
+  }
+  .node-center img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    margin-bottom: 4px;
+    background: rgba(255,255,255,0.92);
+    border-radius: 50%;
+    padding: 3px;
+  }
+  .node-center h2 {
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    line-height: 1.3;
+    color: #FFFDF5;
+  }
+  .node-center span {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: #A8EC7A;
+    color: #10321C;
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+
+  /* Main Branch Cards */
+  .node-branch {
+    width: 184px;
+    background: rgba(255, 253, 248, 0.97);
+    border-radius: 16px;
+    padding: 9px 12px;
+    border: 2.5px solid var(--sprout);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  }
+  .node-branch.c-green { border-color: #6BBF59; }
+  .node-branch.c-sky   { border-color: #3898DB; }
+  .node-branch.c-earth { border-color: #C47E44; }
+  .node-branch.c-amber { border-color: #F0A135; }
+  .node-branch.c-purp  { border-color: #A772C9; }
+
+  .node-branch.active-node {
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.45), 0 0 28px rgba(155, 229, 100, 0.8);
+  }
+
+  .nb-order {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-bottom: 4px;
+    background: var(--forest);
+  }
+  .c-sky .nb-order { background: var(--sky); }
+  .c-earth .nb-order { background: var(--earth); }
+  .c-amber .nb-order { background: var(--amber); }
+  .c-purp .nb-order { background: var(--purple); }
+
+  .nb-title {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: var(--text-main);
+    line-height: 1.3;
+  }
+  .nb-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    font-weight: 600;
+  }
+
+  /* Child Q&A Leaf Nodes */
+  .node-qa {
+    width: 168px;
+    background: #FFF9E6;
+    border-radius: 14px;
+    padding: 7px 10px;
+    border: 2px dashed #E08A1E;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  }
+  .node-qa.active-node {
+    background: #FFFDF4;
+    border-style: solid;
+    box-shadow: 0 0 0 4px rgba(255, 213, 128, 0.55), 0 0 24px rgba(255, 193, 94, 0.85);
+  }
+  .qa-badge {
+    font-size: 10px;
+    font-weight: 900;
+    color: #9A5508;
+    margin-bottom: 2px;
+  }
+  .qa-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #422806;
+    line-height: 1.3;
+  }
+
+  /* Stage Footer Hint */
+  .stage-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 14px;
+    z-index: 10;
+    background: rgba(0,0,0,0.45);
+    color: rgba(255,255,255,0.85);
+    font-size: 11.5px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ================= RIGHT: TELEPROMPTER & VISUAL SPOTLIGHT ================= */
+  .detail-panel {
+    background: var(--bg-panel);
+    border-radius: 22px;
+    border: 2px solid rgba(155, 229, 100, 0.45);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .dp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .dp-step-pill {
+    font-size: 12px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 99px;
+    color: #fff;
+    background: var(--forest);
+  }
+  .dp-time {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--earth);
+    background: #F5ECE0;
+    padding: 4px 10px;
+    border-radius: 99px;
+  }
+
+  .dp-heading {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--forest);
+    line-height: 1.28;
+    flex-shrink: 0;
+  }
+
+  .dp-media-box {
+    position: relative;
+    width: 100%;
+    height: 168px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #EEF4EB;
+    border: 1.5px solid rgba(107, 191, 89, 0.35);
+    flex-shrink: 0;
+  }
+  .dp-media-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .dp-media-box:hover img {
+    transform: scale(1.04);
+  }
+  .dp-media-cap {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(13, 38, 22, 0.85));
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 14px 10px 6px 10px;
+  }
+
+  .dp-scroll {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 4px;
+  }
+
+  .script-card {
+    background: #F1F8EE;
+    border-left: 5px solid var(--sprout);
+    border-radius: 12px;
+    padding: 11px 14px;
+    animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .script-card h4 {
+    font-size: 13px;
+    color: var(--forest);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .script-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-main);
+    font-weight: 500;
+  }
+  .script-card strong {
+    color: #164A27;
+    background: rgba(155, 229, 100, 0.32);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  .qa-card {
+    background: #FFF7E4;
+    border: 1.5px solid rgba(224, 138, 30, 0.45);
+    border-radius: 12px;
+    padding: 11px 14px;
+    animation: popIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .qa-q {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #9A4E00;
+    margin-bottom: 5px;
+  }
+  .qa-a {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #3B2810;
+  }
+  .qa-a strong {
+    color: #8B3E00;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .dp-nav-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1.5px dashed #DCE6D8;
+    flex-shrink: 0;
+  }
+  .nav-btn {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid #D5E4D0;
+    background: #fff;
+    color: var(--forest);
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.2s;
+  }
+  .nav-btn:hover:not(:disabled) {
+    background: #EEF7EA;
+  }
+  .nav-btn.primary {
+    background: linear-gradient(135deg, #5EB546, #1E5631);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 6px 16px rgba(30, 86, 49, 0.3);
+  }
+  .nav-btn.primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(30, 86, 49, 0.4);
+  }
+  .nav-btn:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+
+  /* Confetti canvas */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99;
+  }
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+<canvas id="confettiCanvas"></canvas>
+
+<!-- TOP HUD -->
+<header class="hud">
+  <div class="hud-brand">
+    <img src="溪洲國小_LOGO.png" alt="溪洲國小校徽">
+    <div>
+      <div class="hud-brand-title">溪洲國小｜5 分鐘導覽心智圖訓練</div>
+      <div class="hud-brand-sub">依簡報筆 / 方向鍵逐步展開脈絡・含委員模擬提問答覆</div>
+    </div>
+  </div>
+
+  <!-- 導覽順序脈絡條 -->
+  <div class="seq-bar" id="seqBar">
+    <span class="seq-pill current" onclick="goStep(0)">起點</span>
+    <span class="seq-arrow">➔</span>
+    <span class="seq-pill" onclick="goStep(1)">① 先講：菜園惜食</span>
+    <span class="seq-arrow">➔</span>
+    <span class="seq-pill" onclick="goStep(3)">② 接著：AI系統</span>
+    <span class="seq-arrow">➔</span>
+    <span class="seq-pill" onclick="goStep(5)">③ 繼續：黑金堆肥</span>
+    <span class="seq-arrow">➔</span>
+    <span class="seq-pill" onclick="goStep(7)">④ 然後：永續幣</span>
+    <span class="seq-arrow">➔</span>
+    <span class="seq-pill" onclick="goStep(9)">⑤ 最後：共好邀請</span>
+  </div>
+
+  <div class="hud-controls">
+    <div class="timer-box" id="timerBox" onclick="toggleTimer()" title="點擊開始/暫停 5 分鐘導覽計時">
+      <span>⏱️</span>
+      <span id="timerText">05:00</span>
+    </div>
+    <button class="hud-btn" id="soundBtn" onclick="toggleSound()">🔊 音效開</button>
+    <button class="hud-btn" onclick="revealAll()">🗺️ 全覽</button>
+    <button class="hud-btn" onclick="goStep(0)">↻ 重設</button>
+    <button class="hud-btn" onclick="toggleFullscreen()">⛶</button>
+  </div>
+</header>
+
+<!-- MAIN GRID -->
+<main class="main-grid">
+  <!-- LEFT: MIND MAP -->
+  <section class="mindmap-stage" id="mapStage">
+    <svg class="svg-links" id="svgLinks" viewBox="0 0 1000 700" preserveAspectRatio="none"></svg>
+
+    <!-- Node 0: Center Hub -->
+    <div class="mm-node node-center visible active-node" id="node-0" style="left: 16%; top: 50%;" onclick="goStep(0)">
+      <img src="溪洲國小_LOGO.png" alt="LOGO">
+      <h2>從土地到餐桌<br>永續循環食農</h2>
+      <span>起點｜5分鐘導覽總綱</span>
+    </div>
+
+    <!-- Branch 1: 先講 (Top) -->
+    <div class="mm-node node-branch c-green" id="node-1" style="left: 48%; top: 14%;" onclick="goStep(1)">
+      <div class="nb-order">① 先講｜0:20~1:20</div>
+      <div class="nb-title">🌱 源頭耕耘＆惜食課</div>
+      <div class="nb-sub">綠活菜園・營養師・Rethink</div>
+    </div>
+    <div class="mm-node node-qa" id="node-2" style="left: 80%; top: 14%;" onclick="goStep(2)">
+      <div class="qa-badge">💡 委員提問預答 1</div>
+      <div class="qa-title">自己種菜不累嗎？<br>減幅最高 61%~84.3%</div>
+    </div>
+
+    <!-- Branch 2: 接著講 (Upper Mid) -->
+    <div class="mm-node node-branch c-sky" id="node-3" style="left: 48%; top: 32%;" onclick="goStep(3)">
+      <div class="nb-order">② 接著講｜1:20~2:20</div>
+      <div class="nb-title">🤖 AI 智慧惜食追蹤</div>
+      <div class="nb-sub">廚餘長過磅・即時上傳雲端</div>
+    </div>
+    <div class="mm-node node-qa" id="node-4" style="left: 80%; top: 32%;" onclick="goStep(4)">
+      <div class="qa-badge">💡 委員提問預答 2</div>
+      <div class="qa-title">為何算人均？Gemini AI 怎麼幫廚房診斷？</div>
+    </div>
+
+    <!-- Branch 3: 繼續講 (Center) -->
+    <div class="mm-node node-branch c-earth" id="node-5" style="left: 48%; top: 50%;" onclick="goStep(5)">
+      <div class="nb-order">③ 繼續講｜2:20~3:20</div>
+      <div class="nb-title">♻️ 三明治黑金堆肥</div>
+      <div class="nb-sub">生熟廚餘分類・4 層魔法</div>
+    </div>
+    <div class="mm-node node-qa" id="node-6" style="left: 80%; top: 50%;" onclick="goStep(6)">
+      <div class="qa-badge">💡 委員提問預答 3</div>
+      <div class="qa-title">堆肥會臭嗎？香蕉園落葉不外運秘密！</div>
+    </div>
+
+    <!-- Branch 4: 然後講 (Lower Mid) -->
+    <div class="mm-node node-branch c-amber" id="node-7" style="left: 48%; top: 68%;" onclick="goStep(7)">
+      <div class="nb-order">④ 然後講｜3:20~4:10</div>
+      <div class="nb-title">🪙 i-Point 環境永續幣</div>
+      <div class="nb-sub">過磅 5點・減量 10點・冠軍 30點</div>
+    </div>
+    <div class="mm-node node-qa" id="node-8" style="left: 80%; top: 68%;" onclick="goStep(8)">
+      <div class="qa-badge">💡 來賓提問預答 4</div>
+      <div class="qa-title">集點換銅銀金獎章＋期末跳蚤市場！</div>
+    </div>
+
+    <!-- Branch 5: 最後講 (Bottom) -->
+    <div class="mm-node node-branch c-purp" id="node-9" style="left: 48%; top: 86%;" onclick="goStep(9)">
+      <div class="nb-order">⑤ 最後講｜4:10~4:40</div>
+      <div class="nb-title">🎮 永續大使＆跨校遊戲</div>
+      <div class="nb-sub">黑金魔法術 RPG・雙人搶答</div>
+    </div>
+    <div class="mm-node node-qa" id="node-10" style="left: 80%; top: 86%;" onclick="goStep(10)">
+      <div class="qa-badge">🎯 完美結尾｜4:40~5:00</div>
+      <div class="qa-title">邀請掃封底 QRCode＋追蹤溪洲 FB！</div>
+    </div>
+
+    <div class="stage-hint">💡 提示：使用簡報筆「下一頁」或鍵盤「→ / 空白鍵」逐步展開心智圖</div>
+  </section>
+
+  <!-- RIGHT: TELEPROMPTER & VISUAL SPOTLIGHT -->
+  <aside class="detail-panel">
+    <div class="dp-top">
+      <span class="dp-step-pill" id="dpBadge">起點 0 / 10</span>
+      <span class="dp-time" id="dpTime">⏱️ 建議時間：0:00 ~ 0:20</span>
+    </div>
+
+    <h3 class="dp-heading" id="dpTitle">歡迎來到溪洲國小！</h3>
+
+    <div class="dp-media-box">
+      <img id="dpImg" src="cover_illustration.jpg" alt="導覽圖卡">
+      <div class="dp-media-cap" id="dpImgCap">溪洲國小永續循環食農教育主視覺</div>
+    </div>
+
+    <div class="dp-scroll" id="dpScroll">
+      <!-- Dynamic Script & Q&A cards injected here -->
+    </div>
+
+    <div class="dp-nav-footer">
+      <button class="nav-btn" id="btnPrev" onclick="stepMove(-1)">◀ 上一步</button>
+      <button class="nav-btn primary" id="btnNext" onclick="stepMove(1)">下一步（展開概念）▶</button>
+    </div>
+  </aside>
+</main>
+
+<script>
+  // ================= STEP DATA (5-MINUTE SEQUENTIAL TOUR) =================
+  const STEPS = [
+    {
+      nodeId: 'node-0',
+      seqIdx: 0,
+      badge: '起點｜開場問候 (0/10)',
+      badgeCol: '#1E5631',
+      time: '⏱️ 0:00 ~ 0:20（20秒）',
+      title: '開場問候：從土地到餐桌的綠色魔法',
+      img: 'cover_illustration.jpg',
+      imgCap: '▲ 指向三折頁封面：溪洲國小「從土地到餐桌，讓永續走入生活」',
+      script: '「各位來賓、評審委員大家好！歡迎來到雲林縣溪洲國小，我是今天的環境永續導覽大使。我們學校的食農教育核心是『<strong>從土地到餐桌，讓永續走入生活</strong>』，接下來 5 分鐘，我將帶大家走過『<strong>源頭種菜 → AI惜食 → 黑金堆肥 → 永續幣與跨校分享</strong>』的綠色循環！」',
+      qas: [
+        { q: '🎯 口說小提醒（站姿與眼神）：', a: '雙手自然拿好三折頁或指向海報，微笑看著來賓，語速放慢、聲音宏亮！' }
+      ]
+    },
+    {
+      nodeId: 'node-1',
+      seqIdx: 1,
+      badge: '① 先講｜源頭耕耘 (1/10)',
+      badgeCol: '#1E5631',
+      time: '⏱️ 0:20 ~ 0:50（30秒）',
+      title: '① 先講：親手種菜＋跨界惜食課程',
+      img: '綠活菜園照片.JPG',
+      imgCap: '▲ 綠活網室菜園：菜園小志工親手翻土、播種、澆水與採收',
+      script: '「首先，我們從源頭做起！在校園的『<strong>綠活網室菜園</strong>』裡，我們自己翻土、播種、每天觀察澆水到採收帶回家。另外，我們也請<strong>營養師</strong>入班教做健康餅乾，還有 <strong>Rethink 團隊</strong>帶我們認識食物從產地到餐桌的生命週期！」',
+      qas: []
+    },
+    {
+      nodeId: 'node-2',
+      seqIdx: 1,
+      badge: '① 先講｜委員提問預答 (2/10)',
+      badgeCol: '#E08A1E',
+      time: '⏱️ 0:50 ~ 1:20（30秒）',
+      title: '主動回答：為什麼要自己種菜？成效如何？',
+      img: 'docx_extracted_images/image12.png',
+      imgCap: '▲ 惜食小英雄數據實績：週進步獎單週減幅最高達 61%~84.3%',
+      script: '「委員可能會好奇：『自己種菜這麼累，為什麼不直接去買就好？』其實是因為<strong>親手流汗種過菜，我們才知道農夫有多辛苦</strong>，盛飯菜就會自動『吃多少、盛多少』！」',
+      qas: [
+        { q: '🙋 委員常問：那推動後廚餘真的有變少嗎？', a: '🎙️ <strong>這樣答：</strong>「有！我們全校辦『<strong>惜食小英雄</strong>』比賽，週進步獎班級<strong>單週廚餘減幅最高曾達到 61% 到 84.3%</strong>！」' }
+      ]
+    },
+    {
+      nodeId: 'node-3',
+      seqIdx: 2,
+      badge: '② 接著講｜AI 智慧惜食 (3/10)',
+      badgeCol: '#257BB8',
+      time: '⏱️ 1:20 ~ 1:50（30秒）',
+      title: '② 接著講：廚餘長雲端登錄＋AI 系統',
+      img: '智慧惜食減量指南(調整版).png',
+      imgCap: '▲ 智慧惜食減量指南：120g/人警示門檻、廚餘長過磅、Gemini AI、榮譽榜',
+      script: '「接著介紹我們的科技神隊友！每天午餐後，各班的<strong>『廚餘長』</strong>會輪值幫忙過磅，登錄後<strong>即上傳雲端，就能立即知道各班人均廚餘量</strong>！系統還會自動結算週冠軍、週進步獎和每月榮譽榜，激勵大家挑戰減量。」',
+      qas: []
+    },
+    {
+      nodeId: 'node-4',
+      seqIdx: 2,
+      badge: '② 接著講｜委員提問預答 (4/10)',
+      badgeCol: '#E08A1E',
+      time: '⏱️ 1:50 ~ 2:20（30秒）',
+      title: '主動回答：為何算人均？AI 幫廚房什麼忙？',
+      img: '智慧惜食減量指南(調整版).png',
+      imgCap: '▲ Gemini AI 菜單診斷：交叉比對菜色與異常數據，減輕老師行政負擔',
+      script: '「來賓可能會問：『直接秤整桶重量不是比較快嗎？』但因為高年級和低年級班級人數不同，用『<strong>班級人均廚餘量（g/人）</strong>』才公平且準確！」',
+      qas: [
+        { q: '🙋 委員常問：超標時 AI 怎麼幫忙？老師會很累嗎？', a: '🎙️ <strong>這樣答：</strong>「我們會上傳菜單請 <strong>Gemini AI</strong> 分析菜色和剩食關聯，提供午餐廚房改善參考；而且系統會<strong>自動扣重、帶入名單、自動匯出報告</strong>，讓老師超省時！」' }
+      ]
+    },
+    {
+      nodeId: 'node-5',
+      seqIdx: 3,
+      badge: '③ 繼續講｜黑金堆肥法 (5/10)',
+      badgeCol: '#8B5A2B',
+      time: '⏱️ 2:20 ~ 2:50（30秒）',
+      title: '③ 繼續講：生熟廚餘「三明治堆疊法」',
+      img: 'compost_illustration.jpg',
+      imgCap: '▲ 三明治堆疊法剖面圖：① 乾落葉細枝 → ② 生熟廚餘 → ③ 木屑 → ④ 黑金土',
+      script: '「繼續往下走！那沒辦法吃掉的果皮菜葉怎麼辦呢？我們會做生熟廚餘分類，用好玩的『<strong>三明治堆疊法</strong>』：<strong>最底層鋪乾落葉和細枝、中間放果皮廚餘、上層蓋上木屑</strong>，最後變身成滋養菜園的『<strong>黑金有機堆肥土</strong>』！」',
+      qas: []
+    },
+    {
+      nodeId: 'node-6',
+      seqIdx: 3,
+      badge: '③ 繼續講｜委員提問預答 (6/10)',
+      badgeCol: '#E08A1E',
+      time: '⏱️ 2:50 ~ 3:20（30秒）',
+      title: '主動回答：堆肥會臭嗎？落葉怎麼去化？',
+      img: '香蕉園.png',
+      imgCap: '▲ 香蕉園落葉堆肥循環區（落葉不外運示範教育區）實景',
+      script: '「大家常擔心堆肥會不會發臭長蟲？其實只要<strong>用落葉與木屑調節水氣和碳氮比，發酵後是鬆軟無臭的</strong>！而且我們還有『<strong>香蕉園落葉循環示範區</strong>』，做到校園落葉不外運！」',
+      qas: [
+        { q: '🙋 委員常問：香蕉園的落葉不運走，真的有用嗎？', a: '🎙️ <strong>這樣答：</strong>「落葉、草屑和細枝就地堆肥分解後，會轉化成天然的<strong>氮、磷、鉀養分</strong>直接滋養香蕉成長，做好後還能回填菜園，真正做到零廢棄！」' }
+      ]
+    },
+    {
+      nodeId: 'node-7',
+      seqIdx: 4,
+      badge: '④ 然後講｜環境永續幣 (7/10)',
+      badgeCol: '#E08A1E',
+      time: '⏱️ 3:20 ~ 3:45（25秒）',
+      title: '④ 然後講：i-Point 環境永續幣集點',
+      img: '環境永續幣集點獎勵活動資訊圖卡.jpg',
+      imgCap: '▲ 環境永續幣集點機制：將惜食與志工服務轉化為看得見的榮譽',
+      script: '「然後，為了讓大家更有動力，我們結合了 <strong>i-Point 環境永續幣</strong>！擔任班級廚餘長每次 <strong>5 點</strong>、班級減量達標每人 <strong>10 點</strong>、年段週冠軍每人 <strong>30 點</strong>，當菜園志工或像我一樣當永續大使導覽也有 <strong>10～20 點</strong>喔！」',
+      qas: []
+    },
+    {
+      nodeId: 'node-8',
+      seqIdx: 4,
+      badge: '④ 然後講｜來賓提問預答 (8/10)',
+      badgeCol: '#E08A1E',
+      time: '⏱️ 3:45 ~ 4:10（25秒）',
+      title: '主動回答：永續幣累積後可以做什麼？',
+      img: '永續幣.png',
+      imgCap: '▲ 溪洲國小專屬環境永續幣：200/350/500 點頒發銅、銀、金質獎章',
+      script: '「來賓可能會好奇這些點數能幹嘛？只要累積滿 <strong>200、350、500 點</strong>，學校就會頒發超帥的<strong>銅質、銀質、金質永續獎章</strong>！」',
+      qas: [
+        { q: '🙋 來賓常問：除了解鎖獎章，期末還能換東西嗎？', a: '🎙️ <strong>這樣答：</strong>「可以！每學期末學校會舉辦『<strong>環保跳蚤市場暨永續幣兌換活動</strong>』，我們都能用努力賺來的永續幣換文具和綠活好禮！」' }
+      ]
+    },
+    {
+      nodeId: 'node-9',
+      seqIdx: 5,
+      badge: '⑤ 最後講｜大使與跨校共好 (9/10)',
+      badgeCol: '#7B4B94',
+      time: '⏱️ 4:10 ~ 4:40（30秒）',
+      title: '⑤ 最後講：永續大使＆黑金魔法術遊戲',
+      img: 'docx_extracted_images/image41.jpeg',
+      imgCap: '▲ 跨校成果展「黑金魔法術」互動攤位：自製網頁遊戲帶著他校學童闖關',
+      script: '「最後，我們把這些成果帶出校園！學校培訓我們擔任『<strong>循環食農永續大使</strong>』，在雲林縣跨校成果展擺設『<strong>黑金魔法術</strong>』攤位，用自製的《溪洲永續島》和《黑金魔法術 RPG 版／雙人搶答版》網頁遊戲，讓別校小朋友也在玩遊戲中學會堆肥！」',
+      qas: []
+    },
+    {
+      nodeId: 'node-10',
+      seqIdx: 5,
+      badge: '🎯 完美結尾｜互動邀請 (10/10)',
+      badgeCol: '#1E5631',
+      time: '⏱️ 4:40 ~ 5:00（20秒）',
+      title: '完美收尾：邀請掃描封底 QRCode！',
+      img: 'qrcode (學校臉書FB連結).png',
+      imgCap: '▲ 指向三折頁封底：4 大數位平台 QRCode ＋ 溪洲國小 FB 粉絲專頁',
+      script: '「以上就是我們溪洲國小從土地到餐桌、再回到土地的永續故事！歡迎各位師長來賓<strong>翻到三折頁的封底，掃描 QRCode 體驗我們的 AI 系統和互動遊戲</strong>，也歡迎按讚追蹤<strong>溪洲國小 Facebook 粉絲專頁</strong>！請問各位委員有什麼想更了解的問題嗎？謝謝大家！」',
+      qas: [
+        { q: '🏆 恭喜完成 5 分鐘導覽練習！', a: '導覽最後記得<strong>鞠躬說謝謝</strong>，並主動把三折頁遞給（或翻至封底指給）來賓看 QRCode 喔！' }
+      ]
+    }
+  ];
+
+  // SVG Connections definition: [fromId, toId, color]
+  const LINKS = [
+    ['node-0', 'node-1', '#6BBF59', 1],
+    ['node-1', 'node-2', '#E08A1E', 2],
+    ['node-0', 'node-3', '#3898DB', 3],
+    ['node-3', 'node-4', '#E08A1E', 4],
+    ['node-0', 'node-5', '#C47E44', 5],
+    ['node-5', 'node-6', '#E08A1E', 6],
+    ['node-0', 'node-7', '#F0A135', 7],
+    ['node-7', 'node-8', '#E08A1E', 8],
+    ['node-0', 'node-9', '#A772C9', 9],
+    ['node-9', 'node-10', '#6BBF59', 10]
+  ];
+
+  let currentStep = 0;
+  let maxRevealed = 0;
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  // ================= WEB AUDIO SYNTHESIZER (NO EXTERNAL FILES) =================
+  function playTone(stepIdx) {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      // Pentatonic pleasant scale frequencies
+      const scale = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+      const freq = scale[stepIdx % scale.length];
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = (stepIdx % 2 === 0 && stepIdx > 0) ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.12, now + 0.12);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
+
+      // Final fanfare chord on Step 10
+      if (stepIdx === STEPS.length - 1) {
+        [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(f, now + i * 0.07);
+          g.gain.setValueAtTime(0.001, now + i * 0.07);
+          g.gain.linearRampToValueAtTime(0.11, now + i * 0.07 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.55);
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.start(now + i * 0.07);
+          o.stop(now + i * 0.07 + 0.6);
+        });
+      }
+    } catch (e) {}
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById('soundBtn').textContent = soundEnabled ? '🔊 音效開' : '🔇 靜音';
+  }
+
+  // ================= DRAW SVG CURVED MIND MAP LINKS =================
+  function renderSvgLinks() {
+    const svg = document.getElementById('svgLinks');
+    svg.innerHTML = '';
+
+    LINKS.forEach(([fromId, toId, color, reqStep], idx) => {
+      const n1 = document.getElementById(fromId);
+      const n2 = document.getElementById(toId);
+      const x1 = parseFloat(n1.style.left) * 10;
+      const y1 = parseFloat(n1.style.top) * 7;
+      const x2 = parseFloat(n2.style.left) * 10;
+      const y2 = parseFloat(n2.style.top) * 7;
+      const cx = (x1 + x2) / 2;
+
+      const d = `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`;
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('stroke', color);
+      path.setAttribute('class', 'branch-path');
+      path.id = `link-${reqStep}`;
+      svg.appendChild(path);
+
+      const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      pulse.setAttribute('d', d);
+      pulse.setAttribute('class', 'branch-pulse');
+      pulse.id = `pulse-${reqStep}`;
+      svg.appendChild(pulse);
+    });
+  }
+
+  // ================= STEP CONTROL =================
+  function goStep(stepIdx) {
+    if (stepIdx < 0 || stepIdx >= STEPS.length) return;
+    currentStep = stepIdx;
+    if (stepIdx > maxRevealed) maxRevealed = stepIdx;
+
+    // Reveal nodes up to maxRevealed, highlight active node
+    STEPS.forEach((s, i) => {
+      const el = document.getElementById(s.nodeId);
+      el.classList.toggle('visible', i <= maxRevealed);
+      el.classList.toggle('active-node', i === currentStep);
+    });
+
+    // Reveal SVG links up to maxRevealed
+    LINKS.forEach(([, , , reqStep]) => {
+      const p = document.getElementById(`link-${reqStep}`);
+      const pulse = document.getElementById(`pulse-${reqStep}`);
+      if (p && pulse) {
+        const isVis = reqStep <= maxRevealed;
+        p.classList.toggle('visible', isVis);
+        p.classList.toggle('active-glow', reqStep === currentStep);
+        pulse.classList.toggle('visible', isVis);
+      }
+    });
+
+    // Update top breadcrumb pills
+    const activeSeq = STEPS[currentStep].seqIdx;
+    const pills = document.querySelectorAll('.seq-pill');
+    pills.forEach((pill, i) => {
+      pill.classList.remove('current', 'done');
+      if (i === activeSeq) pill.classList.add('current');
+      else if (i < activeSeq) pill.classList.add('done');
+    });
+
+    // Update right spotlight panel
+    const data = STEPS[currentStep];
+    const badge = document.getElementById('dpBadge');
+    badge.textContent = data.badge;
+    badge.style.background = data.badgeCol;
+    document.getElementById('dpTime').textContent = data.time;
+    document.getElementById('dpTitle').textContent = data.title;
+    document.getElementById('dpImg').src = data.img;
+    document.getElementById('dpImgCap').textContent = data.imgCap;
+
+    const scrollEl = document.getElementById('dpScroll');
+    let html = `
+      <div class="script-card">
+        <h4>🎙️ 導覽口說示範（照著講就超順！）</h4>
+        <p>${data.script}</p>
+      </div>
+    `;
+    data.qas.forEach(item => {
+      html += `
+        <div class="qa-card">
+          <div class="qa-q">${item.q}</div>
+          <div class="qa-a">${item.a}</div>
+        </div>
+      `;
+    });
+    scrollEl.innerHTML = html;
+
+    document.getElementById('btnPrev').disabled = (currentStep === 0);
+    document.getElementById('btnNext').disabled = (currentStep === STEPS.length - 1);
+    document.getElementById('btnNext').textContent =
+      (currentStep === STEPS.length - 1) ? '🎉 已完成全部導覽！' : '下一步（展開概念）▶';
+
+    playTone(currentStep);
+    if (currentStep === STEPS.length - 1) launchConfetti();
+  }
+
+  function stepMove(delta) {
+    if (currentStep === 0 && delta === 1 && !timerInterval) {
+      toggleTimer(); // Auto-start 5-min timer when starting tour
+    }
+    goStep(currentStep + delta);
+  }
+
+  function revealAll() {
+    maxRevealed = STEPS.length - 1;
+    goStep(currentStep);
+  }
+
+  // Presenter Clicker & Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) {
+      e.preventDefault();
+      stepMove(1);
+    } else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) {
+      e.preventDefault();
+      stepMove(-1);
+    } else if (e.key.toLowerCase() === 'r') {
+      maxRevealed = 0;
+      goStep(0);
+    } else if (e.key.toLowerCase() === 'a') {
+      revealAll();
+    } else if (e.key.toLowerCase() === 'm') {
+      toggleSound();
+    } else if (e.key.toLowerCase() === 't') {
+      toggleTimer();
+    }
+  });
+
+  // ================= 5-MINUTE TOUR TIMER =================
+  let tourSeconds = 5 * 60;
+  let timerInterval = null;
+  function toggleTimer() {
+    const box = document.getElementById('timerBox');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      box.classList.remove('running');
+    } else {
+      box.classList.add('running');
+      timerInterval = setInterval(() => {
+        if (tourSeconds > 0) {
+          tourSeconds--;
+          const m = Math.floor(tourSeconds / 60);
+          const s = tourSeconds % 60;
+          document.getElementById('timerText').textContent =
+            `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          box.classList.remove('running');
+        }
+      }, 1000);
+    }
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  }
+
+  // ================= AMBIENT PARTICLES & CONFETTI =================
+  const pWrap = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = 8 + Math.random() * 18;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (10 + Math.random() * 12) + 's';
+    p.style.animationDelay = (-Math.random() * 12) + 's';
+    pWrap.appendChild(p);
+  }
+
+  function launchConfetti() {
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ['#9BE564', '#FFD580', '#64B5F6', '#FF8A65', '#BA68C8'];
+    const pieces = Array.from({ length: 85 }, () => ({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * 200,
+      w: 7 + Math.random() * 7,
+      h: 10 + Math.random() * 8,
+      c: colors[Math.floor(Math.random() * colors.length)],
+      vy: 3 + Math.random() * 4,
+      vx: (Math.random() - 0.5) * 3,
+      rot: Math.random() * Math.PI
+    }));
+    let frame = 0;
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += 0.08;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      frame++;
+      if (frame < 130) requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    tick();
+  }
+
+  // Init
+  renderSvgLinks();
+  goStep(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>溪洲國小｜永續循環食農教育・數位互動教學平台</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap');
+  :root {
+    --forest: #1E5631;
+    --sprout: #6BBF59;
+    --cream: #FAF7F0;
+    --earth: #8B5A2B;
+    --sky: #257BB8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+    background: linear-gradient(135deg, #E6F2DF 0%, #FAF7F0 55%, #E4F1FA 100%);
+    color: #26312A;
+    min-height: 100vh;
+    padding: 36px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .header {
+    text-align: center;
+    max-width: 780px;
+    margin-bottom: 34px;
+  }
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 8px 18px;
+    border-radius: 99px;
+    border: 2px solid rgba(107, 191, 89, 0.45);
+    box-shadow: 0 4px 14px rgba(30, 86, 49, 0.08);
+    margin-bottom: 16px;
+  }
+  .brand-pill img { height: 34px; width: auto; }
+  .brand-pill span { font-weight: 900; color: var(--forest); font-size: 15px; }
+  h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(26px, 3.6vw, 38px);
+    color: var(--forest);
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    font-size: 15.5px;
+    color: #54665A;
+    line-height: 1.6;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 880px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 2px solid rgba(107, 191, 89, 0.28);
+    box-shadow: 0 12px 30px rgba(30, 86, 49, 0.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s, box-shadow 0.25s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(30, 86, 49, 0.18);
+  }
+  .card-cover {
+    height: 185px;
+    width: 100%;
+    object-fit: cover;
+  }
+  .card-body {
+    padding: 20px 22px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .tag {
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 99px;
+    color: #fff;
+    background: var(--forest);
+    margin-bottom: 10px;
+  }
+  .tag.sky { background: var(--sky); }
+  .card h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 21px;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+  .card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4D5D53;
+    margin-bottom: 18px;
+    flex: 1;
+  }
+  .btn {
+    display: inline-block;
+    text-align: center;
+    background: linear-gradient(135deg, var(--sprout), var(--forest));
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 14.5px;
+  }
+  footer {
+    margin-top: 40px;
+    font-size: 13px;
+    color: #6B7B70;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand-pill">
+      <img src="溪洲國小_LOGO.png" alt="溪洲國小校徽">
+      <span>雲林縣溪洲國民小學｜食農教育互動資源庫</span>
+    </div>
+    <h1>從土地到餐桌・讓永續走入生活</h1>
+    <p class="subtitle">整合校園永續循環食農教育成果，提供國小中高年級「導覽前複習簡報」與「5 分鐘口說導覽互動心智圖」線上體驗。</p>
+  </header>
+
+  <main class="grid">
+    <a class="card" href="溪洲國小_食農教育導覽前複習_互動式動畫簡報.html">
+      <img class="card-cover" src="cover_illustration.jpg" alt="互動式動畫簡報">
+      <div class="card-body">
+        <span class="tag">⏱️ 15 分鐘課前複習</span>
+        <h2>導覽前複習・互動式動畫簡報</h2>
+        <p>含 8 頁互動關卡：10 秒導覽金句、記憶翻牌、動手疊三明治堆肥遊戲、永續幣模擬計算機與 4 題檢定搶答。</p>
+        <span class="btn">🚀 開啟互動簡報</span>
+      </div>
+    </a>
+
+    <a class="card" href="溪洲國小_永續食農5分鐘導覽_互動心智圖.html">
+      <img class="card-cover" src="綠活菜園照片.JPG" alt="互動心智圖">
+      <div class="card-body">
+        <span class="tag sky">🧠 5 分鐘口說演示訓練</span>
+        <h2>5 分鐘導覽・多媒體互動心智圖</h2>
+        <p>支援簡報筆逐步展開脈絡（① 先講 ➔ ② 接著 ➔ ③ 繼續 ➔ ④ 然後 ➔ ⑤ 最後），內建提詞、音效與委員模擬提問預答。</p>
+        <span class="btn">🎙️ 開啟互動心智圖</span>
+      </div>
+    </a>
+  </main>
+
+  <footer>
+    雲林縣溪洲國民小學・永續循環食農教育推廣資源
+  </footer>
+</body>
+</html>
